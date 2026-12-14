@@ -23,6 +23,7 @@ CREATE TABLE deliveries(
 ALTER TABLE couriers RENAME COLUMN couriers_id TO id ;
 ALTER TABLE couriers RENAME COLUMN vehicule_type TO vehicle_type;
 
+--insérer au minimum 6 livreurs dans la table couriers
 INSERT INTO couriers (name, phone, vehicle_type, description)
 VALUES
 ('Ahmed Benali', '0612345678', 'motorcycle', 'Livreur expérimenté'),
@@ -32,6 +33,7 @@ VALUES
 ('Salma Tazi', '0656789012', 'motorcycle', 'Spécialisée en livraison urbaine'),
 ('Hamza Karim', '0667890123', 'car', 'Disponible pour les grandes commandes');
 
+--insérer au minimum 30 livraisons dans la table deliveries
 INSERT INTO deliveries
 (order_reference, deliveries_description, amount, status, delivery_date, couriers_id)
 VALUES
