@@ -55,13 +55,24 @@ SELECT COUNT(*) FROM deliveries ;
 SELECT AVG(amount) FROM deliveries;
 
 --identifier la livraison ayant le montant le plus élevé.
-SELECT*FROM deliveries where amount = ( SELECT MAX (amount) FROM deliveries);
+SELECT*FROM deliveries where amount = ( SELECT MAX(amount) FROM deliveries);
 
 --identifier la livraison ayant le montant le moins élevé.
-SELECT*FROM deliveries where amount = ( SELECT MIN (amount) FROM deliveries);
+SELECT*FROM deliveries where amount = ( SELECT MIN(amount) FROM deliveries);
 
 --je vais calculer le montant total des livraisons effectuées pendant un mois précis.
 SELECT SUM(amount) FROM deliveries WHERE MONTH(delivery_date) = 11;
 
 --je vais calculer le nombre total de livraisons effectuées pendant un mois précis.
 SELECT COUNT(*) FROM deliveries WHERE MONTH(delivery_date) = 11;
+
+--afficher chaque livraison avec le nom du livreur responsable en utilisant une jointure.
+SELECT d.*, c.name FROM deliveries as d
+INNER JOIN couriers as c
+ON d.couriers_id = c.id;
+
+--afficher tous les livreurs avec le nombre de livraisons associées, y compris ceux qui n'ont effectué aucune livraison.
+SELECT c.name , COUNT(d.couriers_id) as number FROM couriers as c
+LEFT JOIN deliveries as d
+on d.couriers_id=c.id
+GROUP BY c.id ;
